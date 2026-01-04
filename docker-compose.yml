@@ -1,0 +1,36 @@
+services:
+
+  main-container:
+    build: .
+    container_name: jade-main
+    hostname: jade-main
+
+    environment:
+      - CONTAINER_TYPE=main
+
+    ports:
+      - "1099:1099"
+
+    networks:
+      - jade-network
+
+    command: java -jar SMA.jar
+
+  resource-agent:
+    build: .
+    environment:
+      - CONTAINER_TYPE=resource
+      - MAIN_HOST=jade-main
+      - MAIN_PORT=1099
+
+    depends_on:
+      - main-container
+
+    networks:
+      - jade-network
+
+    command: java -jar SMA.jar
+
+networks:
+  jade-network:
+    driver: bridge
