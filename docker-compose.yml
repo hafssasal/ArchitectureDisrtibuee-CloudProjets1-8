@@ -6,7 +6,9 @@ services:
     hostname: jade-main
 
     environment:
-      - CONTAINER_TYPE=main
+      - CONTAINER_TYPE=mainq
+      - a
+      -
 
     ports:
       - "1099:1099"

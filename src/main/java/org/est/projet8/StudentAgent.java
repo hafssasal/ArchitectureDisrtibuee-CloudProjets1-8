@@ -5,11 +5,7 @@ import jade.core.Agent;
 import jade.core.AID;
 import jade.lang.acl.ACLMessage;
 
-/**
- * Agent étudiant (client) qui demande l'accès à une ressource.
- * Il envoie une requête au Coordinator et ne sait pas si c'est
- * Resource ou Backup qui va répondre (transparence de la panne).
- */
+
 public class StudentAgent extends Agent {
 
     protected void setup() {

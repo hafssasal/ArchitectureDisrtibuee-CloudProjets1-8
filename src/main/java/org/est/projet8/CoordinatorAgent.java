@@ -5,13 +5,7 @@ import jade.core.AID;
 import jade.core.behaviours.CyclicBehaviour;
 import jade.lang.acl.ACLMessage;
 
-/**
- * Agent Coordinator (Leader).
- * Responsabilités :
- * 1. Recevoir les demandes des étudiants
- * 2. Demander au Monitor si Resource est disponible
- * 3. Allouer avec Resource si OK, sinon avec Backup
- */
+
 public class CoordinatorAgent extends Agent {
 
     // Variable pour savoir si on utilise Backup au lieu de Resource
@@ -31,9 +25,8 @@ public class CoordinatorAgent extends Agent {
                     String content = msg.getContent();
                     String sender = msg.getSender().getLocalName();
 
-                    // ============================================
                     // CAS 1 : Un Student demande une ressource
-                    // ============================================
+
                     if ("REQUEST_RESOURCE".equals(content)) {
                         System.out.println("\n[Coordinator] Demande recue de : " + sender);
                         System.out.println("[Coordinator] Verification de la sante de Resource...");
@@ -46,9 +39,8 @@ public class CoordinatorAgent extends Agent {
                         send(checkRequest);
                     }
 
-                    // ============================================
                     // CAS 2 : Monitor répond que Resource est OK
-                    // ============================================
+
                     else if ("RESOURCE_OK".equals(content)) {
                         System.out.println("[Coordinator] Resource est disponible (PONG recu)");
                         System.out.println("[Coordinator] Allocation via Resource");
@@ -60,9 +52,8 @@ public class CoordinatorAgent extends Agent {
                         send(allocate);
                     }
 
-                    // ============================================
                     // CAS 3 : Monitor répond que Resource est DOWN
-                    // ============================================
+
                     else if ("RESOURCE_DOWN".equals(content)) {
                         System.out.println("[Coordinator] Resource est en panne (PONG manque)");
                         System.out.println("[Coordinator] Basculement vers Backup");

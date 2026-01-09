@@ -18,9 +18,8 @@ public class MainContainer {
             ContainerController container;
             String hostName = java.net.InetAddress.getLocalHost().getHostName();
 
-            // =============================
             // MAIN CONTAINER
-            // =============================
+
             if (hostName.equalsIgnoreCase("jade-main")) {
 
                 Profile profile = new ProfileImpl();
@@ -28,7 +27,7 @@ public class MainContainer {
                 profile.setParameter(Profile.GUI, "false");
 
                 container = rt.createMainContainer(profile);
-                System.out.println("✅ MAIN CONTAINER lancé");
+                System.out.println(" MAIN CONTAINER lancé");
 
                 container.createNewAgent(
                         "Coordinator",
@@ -49,9 +48,8 @@ public class MainContainer {
                 ).start();
 
             }
-            // =============================
             // RESOURCE CONTAINER (SCALABLE)
-            // =============================
+
             else {
 
                 Profile profile = new ProfileImpl();
@@ -59,7 +57,7 @@ public class MainContainer {
                 profile.setParameter(Profile.MAIN_PORT, "1099");
 
                 container = rt.createAgentContainer(profile);
-                System.out.println("✅ RESOURCE CONTAINER lancé");
+                System.out.println(" RESOURCE CONTAINER lancé");
 
                 String resourceName = "Resource-" + UUID.randomUUID();
 
@@ -70,7 +68,7 @@ public class MainContainer {
                 );
 
                 resource.start();
-                System.out.println("🟢 Agent créé : " + resourceName);
+                System.out.println(" Agent créé : " + resourceName);
             }
 
         } catch (Exception e) {

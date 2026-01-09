@@ -6,13 +6,7 @@ import jade.core.behaviours.CyclicBehaviour;
 import jade.core.behaviours.WakerBehaviour;
 import jade.lang.acl.ACLMessage;
 
-/**
- * Agent Resource (Ressource principale).
- * Responsabilités :
- * 1. Répondre aux PING avec des PONG (heartbeat)
- * 2. Allouer les ressources quand demandé
- * 3. Simuler une panne après 7 secondes
- */
+
 public class ResourceAgent extends Agent {
 
     // Variable pour indiquer si l'agent est vivant
@@ -21,9 +15,8 @@ public class ResourceAgent extends Agent {
     protected void setup() {
         System.out.println("\n[Resource] Ressource principale demarre");
 
-        // ============================================
         // BEHAVIOUR 1 : Répondre aux messages
-        // ============================================
+
         addBehaviour(new CyclicBehaviour(this) {
             public void action() {
                 // Recevoir un message
@@ -32,9 +25,8 @@ public class ResourceAgent extends Agent {
                 if (msg != null) {
                     String content = msg.getContent();
 
-                    // ============================================
                     // CAS 1 : Répondre au PING avec PONG
-                    // ============================================
+
                     if ("PING".equals(content) && alive) {
                         System.out.println("[Resource] PING recu -> Envoi PONG");
 
@@ -47,9 +39,8 @@ public class ResourceAgent extends Agent {
                         send(pong);
                     }
 
-                    // ============================================
                     // CAS 2 : Allouer la ressource
-                    // ============================================
+
                     else if ("ALLOCATE".equals(content) && alive) {
                         System.out.println("[Resource] Allocation de la ressource");
                         System.out.println("[Resource] SUCCESS - Allocation terminee\n");
@@ -62,9 +53,8 @@ public class ResourceAgent extends Agent {
             }
         });
 
-        // ============================================
         // BEHAVIOUR 2 : Simuler une panne après 7s
-        // ============================================
+
         addBehaviour(new WakerBehaviour(this, 7000) {
             protected void onWake() {
                 // Après 7 secondes, simuler une panne
